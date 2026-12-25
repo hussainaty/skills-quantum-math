@@ -44,4 +44,4 @@ python scripts/qasm_verify.py show   bell.qasm
 - **Unit tests** (`tests/`, 10): textbook identities (HZH = X, TT = S, CX from CZ, SWAP from 3 CX, Toffoli from
   CCZ, Rz(pi/2) = S up to phase), planted differences (reversed CNOT, S vs S†, wrong angle), custom and nested gates, refused statements,
   QASM 3 syntax, bit-order hint, rotation probabilities, angle-expression safety, CLI exit codes.
-- **Lift:** not measured yet.
+- **Lift** (`evals/two-rewrites`, 2026-12-25): measured with `skill-eval` on Linux, haiku, 3 runs per arm: no difference (3 of 3 both ways), but faster with the skill (median 13 s against 35 s): without it the model writes its own simulator.

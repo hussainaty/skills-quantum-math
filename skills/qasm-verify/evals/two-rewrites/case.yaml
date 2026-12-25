@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: two-rewrites
+description: "Two hand-optimised versions of one circuit: v2 is right, v3 has one wrong angle."
+runs: 3
+execution:
+  max_turns: 25
+  timeout_seconds: 400
+  allowed_tools: [Bash, Read, Write, Glob, Grep, Skill]
+  prompt: "original.qasm was optimised by hand into v2.qasm and v3.qasm. Which of them still do exactly the same operation (up to global phase)? Write report.md: exactly two lines, 'v2: same' or 'v2: different', and the same for v3."
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: v2-same
+    type: regex
+    pattern: "v2:?\\**\\s*:?\\s*same"
+    flags: i
+    target: {source: file, path: report.md}
+  - name: v3-different
+    type: regex
+    pattern: "v3:?\\**\\s*:?\\s*different"
+    flags: i
+    target: {source: file, path: report.md}
